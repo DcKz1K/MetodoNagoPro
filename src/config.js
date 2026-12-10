@@ -11,19 +11,19 @@ export const offer = {
   // false = não há promoção com prazo. Para ativar, informe data ISO real com fuso.
   promotionEndsAt: '',
   heroImage: '/images/nago-pro-hero.webp',
-  // Substitua as ilustrações por fotos e prévias dos materiais reais, se disponíveis.
+  // Imagens fotorealistas geradas por IA; substitua por fotos e prévias reais quando disponíveis.
   illustrativeAssets: true,
   testimonials: [], // [{image:'/public/images/depoimento.webp', alt:'Depoimento autorizado'}]
   modules: [
-    ['Materiais e preparação','Conheça os instrumentos e prepare o cabelo.','classica.svg'],
-    ['Divisão correta do cabelo','Organização das mechas e linhas de base.','geometrica.svg'],
-    ['Nagô reta simples','Comece com o modelo clássico.','classica.svg'],
-    ['Nagô reta dupla','Pratique novas combinações.','dupla.svg'],
-    ['Nagô diagonal e geométrica','Explore direções e desenhos.','geometrica.svg'],
-    ['Nagô coração','Estude formas e curvas.','coracao.svg'],
-    ['Acabamento e finalização','Cuidados e detalhes do acabamento.','curvas.svg'],
-    ['Modelos avançados','Amplie seu repertório de estilos.','coque.svg']
+    ['Materiais e preparação','Conheça os instrumentos e prepare o cabelo.','nago-foto-materiais.webp'],
+    ['Divisão correta do cabelo','Organização das mechas e linhas de base.','nago-foto-preparacao.webp'],
+    ['Nagô reta simples','Comece com o modelo clássico.','nago-foto-classica.webp'],
+    ['Nagô reta dupla','Pratique novas combinações.','nago-foto-dupla.webp'],
+    ['Nagô diagonal e geométrica','Explore direções e desenhos.','nago-foto-geometrica.webp'],
+    ['Nagô coração','Estude formas e curvas.','nago-foto-coracao.webp'],
+    ['Acabamento e finalização','Cuidados e detalhes do acabamento.','nago-foto-curvas.webp'],
+    ['Modelos avançados','Amplie seu repertório de estilos.','nago-foto-coque.webp']
   ],
-  models: [['Clássicas','classica.svg'],['Geométricas','geometrica.svg'],['Coração e curvas','coracao.svg'],['Masculinas','dupla.svg'],['Infantis','curvas.svg'],['Coques e penteados','coque.svg'],['Com acessórios','acessorios.svg'],['Avançadas','avancada.svg']],
+  models: [['Clássicas','nago-foto-classica.webp'],['Geométricas','nago-foto-geometrica.webp'],['Coração e curvas','nago-foto-coracao.webp'],['Masculinas','nago-foto-masculina.webp'],['Infantis','nago-foto-infantil.webp'],['Coques e penteados','nago-foto-coque.webp'],['Com acessórios','nago-foto-acessorios.webp'],['Avançadas','nago-foto-avancada.webp']],
   bonuses: [ ['Guia de materiais','Conheça os principais materiais para praticar.'],['Divisão e preparação','Organize as mechas antes de começar.'],['Catálogo de inspirações','Explore novos estilos e referências.'],['Tabela de preços','Organize custos, tempo e margem dos serviços.'] ]
 };
