@@ -1,0 +1,8 @@
+import {offer} from './config.js';
+let started=false; let allowed=false;
+const id=()=>globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`;
+function cookie(name){return document.cookie.split('; ').find(x=>x.startsWith(name+'='))?.split('=').slice(1).join('=')||''}
+function start(){if(started||!/^\d{5,20}$/.test(offer.pixelId))return;started=true;const f=window.fbq=function(){f.callMethod?f.callMethod.apply(f,arguments):f.queue.push(arguments)};window._fbq=f;f.push=f;f.loaded=true;f.version='2.0';f.queue=[];f('init',offer.pixelId);const s=document.createElement('script');s.async=true;s.src='https://connect.facebook.net/en_US/fbevents.js';document.head.append(s);track('PageView');track('ViewContent',{content_name:offer.name,content_type:'product',content_ids:['nago'],currency:'BRL',value:offer.premium});}
+export function initTracking(){try{allowed=localStorage.getItem('nago-consent')==='yes'}catch{}if(allowed)start()}
+export function consent(choice){allowed=choice==='yes';try{localStorage.setItem('nago-consent',choice)}catch{}if(allowed){if(started)window.fbq?.('consent','grant');else start()}else if(started)window.fbq?.('consent','revoke')}
+export function track(event,custom={}){if(!allowed||!/^\d{5,20}$/.test(offer.pixelId))return;const event_id=id();window.fbq?.('track',event,custom,{eventID:event_id});const payload={event_name:event,event_id,event_source_url:location.origin+location.pathname,custom_data:custom,fbp:cookie('_fbp'),fbc:cookie('_fbc')};fetch('/api/meta',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true}).catch(()=>{});}
