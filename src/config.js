@@ -10,7 +10,7 @@ export const offer = {
   enableUpgrade: true,
   // false = não há promoção com prazo. Para ativar, informe data ISO real com fuso.
   promotionEndsAt: '',
-  heroImage: '/public/images/mockup.svg',
+  heroImage: '/public/images/mockup-nago-pro.webp',
   // Substitua as ilustrações por fotos e prévias dos materiais reais, se disponíveis.
   illustrativeAssets: true,
   testimonials: [], // [{image:'/public/images/depoimento.webp', alt:'Depoimento autorizado'}]

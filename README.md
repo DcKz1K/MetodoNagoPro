@@ -29,7 +29,7 @@ Abra http://localhost:5173. Para compilar: `npm run build`. A API funciona na Ve
 ## 4. Pixel + API de Conversões (opcional)
 - Em `src/config.js`, preencha `pixelId` com o ID numérico do seu pixel.
 - Na Vercel > Settings > Environment Variables, adicione `META_PIXEL_ID` (mesmo ID) e `META_ACCESS_TOKEN` (token CAPI). Nunca coloque o token no GitHub ou no front-end. `META_TEST_EVENT_CODE` é opcional para teste; remova após validar.
-- Faça um novo deploy. Os eventos PageView, ViewContent e InitiateCheckout são enviados após consentimento opcional, via Pixel + CAPI, com o mesmo event_id para deduplicação. A URL do evento não contém query string; parâmetros UTM são preservados no checkout. Valide no Gerenciador de Eventos da Meta. A integração depende de credenciais válidas e versão suportada da Graph API.
+- Faça um novo deploy. A faixa de privacidade não aparece automaticamente; o visitante pode abrir suas preferências pelo botão Cookies no rodapé. Sem autorização prévia, o rastreamento opcional permanece desativado. Os eventos PageView, ViewContent e InitiateCheckout são enviados após consentimento opcional, via Pixel + CAPI, com o mesmo event_id para deduplicação. A URL do evento não contém query string; parâmetros UTM são preservados no checkout. Valide no Gerenciador de Eventos da Meta. A integração depende de credenciais válidas e versão suportada da Graph API.
 - Purchase não é enviado pela LP. Configure o webhook ou integração oficial do checkout para disparar somente após pagamento confirmado.
 - A API tem validação básica de origem, evento e payload, mas não é um sistema antifraude; avalie rate limiting na Vercel antes de campanhas em escala. Revise as obrigações de LGPD e a política de privacidade antes de ativar rastreamento.
 
