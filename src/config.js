@@ -7,7 +7,7 @@ export const offer = {
   checkoutUpgrade: 'https://pay.vopax.com.br/c/17628b09-b382-4634-81e8-1e1788f1738a', // Checkout Premium promocional de R$ 19,00
   supportEmail: '', supportWhatsApp: '', seller: '',
   privacyUrl: '', termsUrl: '', refundUrl: '',
-  pixelId: '', // Mesmo ID numérico usado na variável META_PIXEL_ID da Vercel
+  pixelId: '1554890773228800', // Mesmo ID numérico usado na variável META_PIXEL_ID da Vercel
   enableUpgrade: true,
   // false = não há promoção com prazo. Para ativar, informe data ISO real com fuso.
   promotionEndsAt: '',
