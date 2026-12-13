@@ -1,5 +1,5 @@
 // Função serverless Vercel. O token nunca chega ao navegador.
-const EVENTS=new Set(['PageView','ViewContent','InitiateCheckout']);
+const EVENTS=new Set(['PageView','ViewContent']);
 export default async function handler(req,res){
   if(req.method!=='POST')return res.status(405).json({error:'Método não permitido'});
   const pixel=process.env.META_PIXEL_ID,token=process.env.META_ACCESS_TOKEN;
