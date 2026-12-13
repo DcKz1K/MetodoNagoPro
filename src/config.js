@@ -1,9 +1,10 @@
 // Edite somente este arquivo para mudar valores, checkouts, suporte e imagens.
 export const offer = {
   name: 'Curso Tranças Nagô',
-  basic: 7.90, premium: 19.90,
+  basic: 10.00, premium: 27.00, upgrade: 19.90,
   checkoutBasic: '', // Cole a URL HTTPS do checkout básico
-  checkoutPremium: '', // Cole a URL HTTPS do checkout Premium
+  checkoutPremium: '', // Cole a URL HTTPS do checkout Premium de R$ 27,00
+  checkoutUpgrade: '', // Cole a URL HTTPS do checkout Premium promocional de R$ 19,90
   supportEmail: '', supportWhatsApp: '', seller: '',
   privacyUrl: '', termsUrl: '', refundUrl: '',
   pixelId: '', // Mesmo ID numérico usado na variável META_PIXEL_ID da Vercel

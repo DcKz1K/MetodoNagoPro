@@ -1,9 +1,9 @@
 # Curso Tranças Nagô — Landing page
 
-LP estática responsiva, com HTML, CSS e JavaScript nativos (sem dependências externas de build). Estética dark, marrom, dourado e CTAs verdes. Planos de R$ 7,90 e R$ 19,90, pop-up de upgrade, carrosséis e FAQ. API serverless de conversões opcional na Vercel.
+LP estática responsiva, com HTML, CSS e JavaScript nativos (sem dependências externas de build). Estética dark, marrom, dourado e CTAs verdes. Planos de R$ 10,00 e R$ 27,00, pop-up de upgrade por R$ 19,90, carrosséis e FAQ. API serverless de conversões opcional na Vercel.
 
 ## 1. Antes de publicar (obrigatório)
-- Abra `src/config.js` e preencha `checkoutBasic` e `checkoutPremium` com os links HTTPS reais. Sem esses links, o botão apresenta um aviso, sem efetuar uma compra.
+- Abra `src/config.js` e preencha `checkoutBasic` (R$ 10,00), `checkoutPremium` (R$ 27,00) e `checkoutUpgrade` (Premium promocional de R$ 19,90) com os links HTTPS reais. Sem esses links, o botão apresenta um aviso, sem efetuar uma compra.
 - Preencha `supportEmail`, `supportWhatsApp` (com DDI 55), `seller` (identificação do vendedor) e as URLs de termos, privacidade e reembolso.
 - Verifique que os preços, módulos, mais de 50 modelos, bônus, acesso vitalício, certificado e garantia correspondem ao conteúdo que será efetivamente entregue. A LP não contém as videoaulas nem o curso em si.
 - As imagens SVG em `public/images/` são arte original conceitual, não fotografias, não material real de ensino e não prova social. Substitua as ilustrações e o mockup pelos materiais reais e fotos próprias/licenciadas. Ajuste os nomes dos arquivos em `src/config.js` e os caminhos fixos em `src/main.js` se necessário. Mude `illustrativeAssets` para `false` só quando TODAS as prévias tiverem sido substituídas. O mockup mostra um conceito da área de membros, não uma plataforma funcional.
@@ -23,7 +23,7 @@ Abra http://localhost:5173. Para compilar: `npm run build`. A API funciona na Ve
 1. Extraia o ZIP. Os arquivos `package.json`, `vercel.json`, `index.html` e as pastas `src`, `api`, `public`, `scripts` devem estar na raiz do repositório, e não dentro de uma subpasta adicional.
 2. Crie um repositório no GitHub ou use um existente dedicado a esta LP. Em Add file > Upload files, arraste os arquivos e pastas extraídos (inclua `.gitignore` e `.env.example` se o sistema os exibir). Confirme o commit. Alternativamente use Git.
 3. Na Vercel, escolha Add New > Project e importe o repositório. Framework: Other; build command: `npm run build`; output directory: `dist`. O `vercel.json` já configura esses valores. Use Node.js 20+.
-4. Clique em Deploy. Valide o site no celular e os dois links de checkout, o pop-up e as páginas legais antes de anunciar.
+4. Clique em Deploy. Valide o site no celular e os três links de checkout, o pop-up e as páginas legais antes de anunciar.
 5. Novos commits no GitHub disparam um deploy na Vercel quando a integração estiver ativa.
 
 ## 4. Pixel + API de Conversões (opcional)
