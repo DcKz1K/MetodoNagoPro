@@ -1,7 +1,7 @@
 // Edite somente este arquivo para mudar valores, checkouts, suporte e imagens.
 export const offer = {
   name: 'Curso Tranças Nagô',
-  basic: 10.00, premium: 27.00, upgrade: 19.00,
+  basic: 10.00, premium: 27.00, upgrade: 19.90,
   checkoutBasic: 'https://pay.vopax.com.br/c/f8dcfbae-0d5a-4b21-b945-88de204a44cc', // Checkout básico de R$ 10,00
   checkoutPremium: 'https://pay.vopax.com.br/c/70195448-783a-47fc-9a9c-af3a6c268760', // Checkout Premium de R$ 27,00
   checkoutUpgrade: 'https://pay.vopax.com.br/c/17628b09-b382-4634-81e8-1e1788f1738a', // Checkout Premium promocional de R$ 19,00
