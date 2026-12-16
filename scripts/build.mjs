@@ -37,30 +37,9 @@ async function fingerprint(url){
   paths.set(url,dest);
 }
 for(const m of markup.matchAll(/<img [^>]*?src="(\/images\/[\w.-]+)"/g)) await fingerprint(m[1]);
-const hero='/images/nago-pro-hero.webp';
-const sizes='(max-width: 696px) calc(100vw - 30px), 660px';
-let srcset='';
-if(offer.heroImage===hero && hash(await readFile('public'+hero))==='ef8da990673bc0faa26f774378282bb9bd530b1391fd262e362fd210367d31fa'){
-  const variants=[];
-  for(const w of [480,720,960]){
-    const url='/images/hero-'+w+'.webp';
-    await fingerprint(url);
-    variants.push(paths.get(url)+' '+w+'w');
-  }
-  srcset=variants.join(', ');
-}
-markup=markup.replace(/<img [^>]+>/g,tag=>{
-  const url=tag.match(/src="([^"]+)"/)?.[1];
-  if(!paths.has(url)) return tag;
-  if(url===hero && srcset){
-    const first=tag.includes('fetchpriority="high"');
-    tag=tag.replace('src="'+hero+'"','src="'+paths.get('/images/hero-720.webp')+'" srcset="'+srcset+'" sizes="'+sizes+'"');
-    if(!first && !tag.includes('loading='))tag=tag.replace('<img ','<img loading="lazy" ');
-    return tag;
-  }
-  return tag.replace(url,paths.get(url));
-});
-const preload=srcset?'<link rel="preload" as="image" fetchpriority="high" imagesrcset="'+srcset+'" imagesizes="'+sizes+'">':'';
+for(const file of ['renda480','economia480','economia900','lateral540']) await fingerprint('/images/np-'+file+'.webp');
+markup=markup.replace(/\/images\/[\w.-]+/g,url=>paths.get(url)||url);
+const preload='';
 html=html.replace(/<link [^>]*rel="preload"[^>]*as="image"[^>]*>/g,'')
  .replace(/<link [^>]*href="\/src\/style.css"[^>]*>/,()=>preload+
  '<link rel="modulepreload" href="/src/main.js"><link rel="modulepreload" href="/src/config.js"><link rel="modulepreload" href="/src/tracking.js"><style>'+css+'</style>')
@@ -104,7 +83,8 @@ runtime=runtime.replace(/^for\(const car of document\.querySelectorAll\('\[data-
 const helpers=source.slice(source.indexOf('const money='),source.indexOf('const img='));
 await writeFile('dist/src/main.js',imports+'\n'+helpers+runtime);
 await writeFile('dist/index.html',html);
-console.log('Nagô Pro pronta. Imagens responsivas:',!!srcset);
+console.log('Página principal pronta');
+
 
 
 // Página adicional para os anúncios de economia. Mantém a raiz e os checkouts originais.
@@ -115,18 +95,13 @@ function section(key){
   if(!found)throw Error('Revise a versão economia. Seção ausente: '+key);
   return found;
 }
-const heroOriginal=section('hero wrap');
-const mock=heroOriginal.match(/<div class="hero-art">.*?<\/div>/)[0];
-const styles=section('BIBLIOTECA DE ESTILOS');
+const heroOriginal=section('intro wrap');
 const next=section('UMA NOVA HABILIDADE');
-const ecoHero=`<section class="eco wrap">
-  <div class="brand"><span class="brand-mark">✦</span> MÉTODO NAGÔ <b>PRO</b></div>
-  <h1>Faça suas próprias tranças e <em>economize nas festas</em></h1>
-  <div class="show">${mock}<p class="visual-note">Imagens ilustrativas geradas por IA</p></div>
-  <p class="hero-desc">Aprenda em casa, da divisão das mechas ao acabamento. Comece com apostilas ilustradas e <strong>mais de 50 modelos</strong> ou escolha o Premium para acompanhar as videoaulas.</p>
-  <div><a class="cta" href="#comprar">QUERO APRENDER A TRANÇAR <span aria-hidden="true">→</span></a>
-  <p class="micro">Pagamento único · Acesso vitalício · 7 dias de garantia</p></div>
-</section>`;
+const ecoHero=heroOriginal.replace('Aprenda a trançar e <em>atenda em casa</em>','Faça suas tranças e <em>economize no salão</em>')
+.replace('Trancista fazendo uma nagô em casa','Mulher admirando suas tranças no espelho')
+.replaceAll(paths.get('/images/np-renda480.webp'),paths.get('/images/np-economia480.webp')).replaceAll(paths.get('/images/np-renda900.webp'),paths.get('/images/np-economia900.webp')).replaceAll(paths.get('/images/np-coracao540.webp'),paths.get('/images/np-lateral540.webp')).replace('Detalhe de uma nagô coração','Detalhe de uma nagô lateral')
+.replace('Comece pela divisão das mechas, pratique o acabamento e monte seu catálogo com','Aprenda a dividir as mechas e trançar o próprio cabelo. Escolha seu próximo penteado entre')
+.replace('QUERO APRENDER A TRANÇAR','QUERO FAZER MINHAS TRANÇAS');
 const costs=`<section class="section wrap costs">
 <div><span class="eyebrow">NATAL · ANO NOVO · CARNAVAL</span>
 <h2>Quanto custam <em>três penteados</em> no salão?</h2>
@@ -144,15 +119,9 @@ const personal=`<section class="section wrap split"><div>
 <ul class="benefits"><li>✓ Escolha uma nagô reta e treine a divisão das mechas.</li>
 <li>✓ Consulte a apostila pelo celular enquanto pratica.</li>
 <li>✓ Quando ganhar confiança, experimente novos desenhos em você, na sua filha ou nas amigas.</li></ul>
-<p class="muted">Se quiser atender outras pessoas, a tabela de preços do Premium ajuda a calcular quanto cobrar.</p>
+<p class="muted">Se quiser atender outras pessoas, a calculadora de preços do Premium ajuda a calcular quanto cobrar.</p>
 </div>${next.slice(next.indexOf('<div class="feature-art">'))}`;
 const ecoCSS=`
-.eco{display:grid;align-items:center;text-align:center;padding:24px 0 34px;gap:12px}
-.eco .brand,.eco p,.eco .hero-art{margin:0 auto}
-.eco h1{font-size:clamp(2rem,8.6vw,3rem);line-height:1.06;text-wrap:balance}
-.eco .hero-art{max-width: min(100%,46vh,480px)}
-.eco .micro{margin-top:10px}.eco .hero-desc{font-size:1rem;text-wrap:pretty}
-.eco .cta{font-size:clamp(.75rem,3.5vw,.95rem);padding-inline:8px}
 .costs{display:grid;align-items:center;gap:26px}
 .costs h2{margin:12px 0 18px;text-wrap:balance}
 .receipt{background:linear-gradient(135deg,#2c2016,#19130f);border:1px solid #654626;border-radius:20px;padding:6px clamp(16px,4vw,34px) 20px}
@@ -162,17 +131,10 @@ const ecoCSS=`
 .receipt div:last-of-type{font-size:1.3rem;border:0}
 .receipt p{font-size:.8rem}
 @media(min-width:850px){
-.eco,.costs{grid-template-columns:1fr 1fr;text-align:left;column-gap:4%}
-.eco{padding:60px 0;gap:20px 3%}
-.eco .brand,.eco .micro{margin-left:0;text-align:left}
-.eco h1{font-size:clamp(3rem,4.4vw,4rem)}
-.eco .show{grid-column:2;grid-row:1/5}
-.eco .hero-art{max-width:100%}.eco .hero-desc{font-size:1.1rem}}
+.costs{grid-template-columns:1fr 1fr;text-align:left;column-gap:4%}}
 `;
-const variant=html.replace(styles,'').replace(heroOriginal,ecoHero)
-.replace(section('strip-inner'),s=>s+costs+styles)
-.replace(next,personal)
-.replace('Videoaulas práticas</h3>','Videoaulas do Premium</h3>')
+const variant=html.replace(heroOriginal,ecoHero)
+.replace(next,()=>costs+personal)
 .replace('Aprenda no seu ritmo e desenvolva uma nova habilidade.','Escolha seu primeiro modelo e pratique em casa.')
 .replace('<b>ACADEMY</b>','<b>PRO</b>')
 .replace(/<title>.*?<\/title>/,'<title>Faça suas próprias tranças | Método Nagô Pro</title>')
@@ -180,3 +142,4 @@ const variant=html.replace(styles,'').replace(heroOriginal,ecoHero)
 .replace('</style>',ecoCSS+'</style>');
 await mkdir('dist/economia',{recursive:true});
 await writeFile('dist/economia/index.html',variant);
+

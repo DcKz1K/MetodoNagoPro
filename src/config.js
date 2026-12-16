@@ -1,10 +1,10 @@
 // Edite somente este arquivo para mudar valores, checkouts, suporte e imagens.
 export const offer = {
-  name: 'Curso Tranças Nagô',
+  name: 'Método Nagô Pro',
   basic: 10.00, premium: 27.00, upgrade: 19.90,
   checkoutBasic: 'https://pay.vopax.com.br/c/f8dcfbae-0d5a-4b21-b945-88de204a44cc', // Checkout básico de R$ 10,00
   checkoutPremium: 'https://pay.vopax.com.br/c/70195448-783a-47fc-9a9c-af3a6c268760', // Checkout Premium de R$ 27,00
-  checkoutUpgrade: 'https://pay.vopax.com.br/c/17628b09-b382-4634-81e8-1e1788f1738a', // Checkout Premium promocional de R$ 19,00
+  checkoutUpgrade: 'https://pay.vopax.com.br/c/17628b09-b382-4634-81e8-1e1788f1738a', // Checkout Premium promocional de R$ 19,90
   supportEmail: '', supportWhatsApp: '', seller: '',
   privacyUrl: '', termsUrl: '', refundUrl: '',
   pixelId: '1554890773228800', // Mesmo ID numérico usado na variável META_PIXEL_ID da Vercel
@@ -25,6 +25,6 @@ export const offer = {
     ['Acabamento e finalização','Cuidados e detalhes do acabamento.','nago-foto-curvas.webp'],
     ['Modelos avançados','Amplie seu repertório de estilos.','nago-foto-coque.webp']
   ],
-  models: [['Clássicas','nago-foto-classica.webp'],['Geométricas','nago-foto-geometrica.webp'],['Coração e curvas','nago-foto-coracao.webp'],['Masculinas','nago-foto-masculina.webp'],['Infantis','nago-foto-infantil.webp'],['Coques e penteados','nago-foto-coque.webp'],['Com acessórios','nago-foto-acessorios.webp'],['Avançadas','nago-foto-avancada.webp']],
-  bonuses: [ ['Guia de materiais','Conheça os principais materiais para praticar.'],['Divisão e preparação','Organize as mechas antes de começar.'],['Catálogo de inspirações','Explore novos estilos e referências.'],['Tabela de preços','Organize custos, tempo e margem dos serviços.'] ]
+  models: [['Nagô coração', 'np-coracao540.webp'], ['Nagô masculina', 'np-masculina540.webp'], ['Fulani com cachos', 'np-fulani540.webp'], ['Nagô lateral', 'np-lateral540.webp'], ['Rabo de cavalo', 'np-rabo540.webp'], ['Stitch braids', 'np-stitch540.webp']],
+  bonuses: [ ['Guia de materiais','Conheça os principais materiais para praticar.'],['Divisão e preparação','Organize as mechas antes de começar.'],['Catálogo de inspirações','Explore novos estilos e referências.'],['Calculadora de preços','Organize custos, tempo e margem dos serviços.'] ]
 };

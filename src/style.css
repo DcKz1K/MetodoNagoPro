@@ -2,3 +2,39 @@
 
 /* Fotos de referência: preservar os detalhes do topo da cabeça e o enquadramento. */
 .book-cover img{aspect-ratio:1;object-fit:cover;object-position:center top}.model-card img{width:100%;aspect-ratio:1;object-fit:cover;object-position:center top}.module img{aspect-ratio:1.2;object-fit:cover;object-position:center top}.feature-art img{height:auto;object-fit:contain}
+
+.mast,.guide button{display:flex;align-items:center;justify-content:space-between}
+.mast{padding:18px 0;border-bottom:1px solid var(--line)}
+.mast strong{font-size:21px;letter-spacing:.06em}.mast i{font:italic 25px Georgia;color:var(--gold);letter-spacing:-1px}
+.mast a,.guide a{font-weight:600;font-size:14px;color:var(--gold)}
+.intro,.demo{display:grid;align-items:center;grid-template-columns:1.05fr 1fr;gap:22px 5%;padding:46px 0 60px}
+.pitch,.demo header{align-self:end}.action,.guide{align-self:start}
+.intro h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.04;text-wrap:balance}
+.intro h1{font-size:clamp(3rem,5.5vw,4.7rem);margin-top:14px}
+h2 em,h1 em{font-style:italic}.intro h1 em{display:block}
+.portrait{grid-column:2;grid-row:1/3;position:relative;width:100%;max-width:475px;justify-self:center}
+.portrait img:first-child{width:88%;margin-left:auto;border-radius:48% 48% 18px 18px;aspect-ratio:4/5;object-fit:cover}
+.detail{position:absolute;bottom:5%;left:0;width:36%;border-radius:50% 50% 12px 12px;border:4px solid var(--bg);outline:1px solid var(--gold)}
+.action p:first-child{font-size:1.12rem;color:#ded2c7;margin-bottom:24px;max-width:460px}
+.action strong{color:var(--cream)}.action{max-width:440px}
+.cta:not(.secondary){background:linear-gradient(115deg,#efc68b,#e2a35e);color:#211209;border:1px solid #ffda9e;box-shadow:0 6px 24px #99551120;border-radius:40px}
+#biblioteca{background:linear-gradient(120deg,#2b1e16,#19120e);border-block:1px solid var(--line)}
+.demo{grid-template-columns:42% 1fr}.demo h2{margin-top:14px}
+.demo video{grid-column:1;grid-row:1/3;justify-self:center;width:min(280px,100%);height:auto;aspect-ratio:9/16;border-radius:22px;box-shadow:0 0 0 5px #100d0b,0 0 0 6px #755939,0 18px 32px #0005;background:black}
+.guide{max-width:430px}.guide p{margin-bottom:14px;color:#dfcdbb}
+.guide button{width:100%;border:none;border-bottom:1px solid #553e2e;color:var(--cream);background:none;padding:15px 0;font-weight:600}
+.guide button span{color:var(--gold);font-size:.84rem}.guide button:hover{color:var(--gold)}
+.guide a{display:inline-block;margin-top:24px}
+.model-card img{aspect-ratio:4/5}.model-card h3{font-size:1rem}
+@media(max-width:839px){
+.intro,.demo{grid-template-columns:100%;text-align:center;padding:23px 0 32px;gap:17px}
+.mast{padding:10px 0}.mast strong{font-size:17px}.mast a{font-size:13px}
+.intro h1{font-size:clamp(2rem,9vw,3.3rem);margin-top:7px}
+.portrait,.demo video{grid-row:auto;grid-column:auto}
+.portrait{max-width:min(86vw,42svh,390px)}.portrait img:first-child{aspect-ratio:1.08;object-position:50% 36%;border-radius:44% 44% 16px 16px}
+.action,.guide{margin:auto}.action p:first-child,.guide p{font-size:.97rem;margin-bottom:14px;text-wrap:pretty}
+.action .cta{font-size:clamp(.72rem,3.45vw,.94rem);padding-inline:7px;min-height:51px}
+.action .micro{font-size:clamp(.65rem,2.85vw,.78rem)}
+.demo{padding:38px 0;gap:26px}.demo video{width:min(70vw,31svh,290px)}
+.guide button{font-size:.9rem}.demo h2{margin-top:8px}
+}
