@@ -91,39 +91,74 @@ for(const b of document.querySelectorAll('[data-time]'))b.onclick=()=>{
 };
 initTracking();
 
-// Sinais de saída sem bloquear a navegação ou alterar o histórico.
+// Presente de saída compartilhado pelas duas variantes da LP.
 function setupGift(){
   const gift=document.querySelector('#gift');
   if(!gift || !o.enableUpgrade || !o.checkoutUpgrade || typeof gift.showModal!=='function')return;
-  const key='nago-exit-v1';
+// Uma exibição por página e por sessão, mesmo com UTMs ou barra final.
+  const route=location.pathname.replace(/\/+$/,'')||'/';
+  const key='nago-exit-v2:'+route;
   try{if(sessionStorage.getItem(key))return}catch{}
-  let seen=false, buying=false, taps=0, touched=false, high=0, hidden=false;
+  let seen=false, buying=false, taps=0, hidden=false;
   const trigger=gift.querySelector('.gift-open'), redeem=gift.querySelector('[data-redeem]');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  function show(){
-    if(seen||buying||document.hidden||document.fullscreenElement||document.querySelector('dialog[open],video:fullscreen')||!demo.paused)return;
+  function show(explicit=false){
+    if(seen||buying||document.hidden||document.fullscreenElement||document.querySelector('dialog[open]'))return;
+    if(demo&&!demo.paused){
+      if(!explicit)return;
+      demo.pause();
+    }
     gift.showModal();
     seen=true;
     try{sessionStorage.setItem(key,'1')}catch{}
     gift.querySelector('#gift-title').focus({preventScroll:true});
   }
+  // Uma única etapa após interação. Nunca rearmar no Voltar.
+  // Se houver navegação para uma seção, usar a própria etapa dessa seção.
+  let armed=false, prevHash=location.hash;
   document.addEventListener('click',e=>{
-    if(e.target.closest('[data-checkout],[data-buy="premium"],[data-redeem]'))buying=true;
-  },true);
-  document.documentElement.addEventListener('mouseleave',e=>{
-    if(e.clientY<=2 && !e.relatedTarget && matchMedia('(any-hover:hover)').matches)show();
+    const el=e.target;
+    if(el.closest('[data-checkout],[data-buy="premium"],[data-redeem]')){buying=true;return}
+    if(seen||buying||!e.isTrusted||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    const anchor=el.closest('a[href^="#"]');
+    if(anchor&&history.state?.nagoGift===key){
+      e.preventDefault();
+      location.replace(anchor.href);
+      return;
+    }
+    if(armed||location.hash||el.closest('a,button,dialog,video,input,textarea,select,summary,label'))return;
+    try{
+      if(history.state?.nagoGift!==key)history.pushState({...history.state,nagoGift:key},'',location.href);
+      armed=true;
+    }catch{}
   });
-  // Em telas de toque: retorno ao topo depois de explorar a página.
-  window.addEventListener('touchstart',()=>{touched=true},{passive:true});
+  window.addEventListener('popstate',()=>{
+    if(!location.hash&&(prevHash||armed)&&history.state?.nagoGift!==key)show(true);
+    prevHash=location.hash;
+  });
+  window.addEventListener('hashchange',()=>{prevHash=location.hash});
+  function leave(e){
+    if(e.clientY<=5&&!e.relatedTarget&&e.buttons===0)show(true);
+  }
+  document.documentElement.addEventListener('mouseleave',leave);
+  document.addEventListener('mouseout',leave);
+  let touch=matchMedia('(pointer:coarse)').matches,high=scrollY,last=scrollY,peak=scrollY,start=0;
+  window.addEventListener('touchstart',()=>{touch=true},{passive:true});
   window.addEventListener('scroll',()=>{
-    if(!touched||seen)return;
-    high=Math.max(high,window.scrollY);
-    if(high>innerHeight*.75 && scrollY<=70){high=0;show()}
+    if(!touch||seen)return;
+    const y=Math.max(0,scrollY),now=performance.now();
+    if(y>=last){peak=y;start=now}
+    else if(now-start>550){peak=last;start=now}
+    high=Math.max(high,y);
+    // Retorno ao início ou gesto rápido para cima, sem exigir chegar ao topo.
+    if(y<last&&high>innerHeight*.45&&(y<=70||peak-y>Math.max(290,innerHeight*.4)))show();
+    last=y;
   },{passive:true});
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden)hidden=touched&&high>innerHeight*.4&&!document.querySelector('dialog[open]')&&demo.paused;
+    if(document.hidden)hidden=touch&&(armed||high>innerHeight*.3)&&!document.querySelector('dialog[open]')&&(!demo||demo.paused);
     else if(hidden){hidden=false;show()}
   });
+
   trigger.addEventListener('click',()=>{
     if(taps>=3)return;
     gift.querySelectorAll('.gift-dots i')[taps++].classList.add('lit');
