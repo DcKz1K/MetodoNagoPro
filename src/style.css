@@ -38,3 +38,44 @@ h2 em,h1 em{font-style:italic}.intro h1 em{display:block}
 .demo{padding:38px 0;gap:26px}.demo video{width:min(70vw,31svh,290px)}
 .guide button{font-size:.9rem}.demo h2{margin-top:8px}
 }
+
+.kit-art{grid-column:2;grid-row:1/3;position:relative;width:100%;align-self:center;justify-self:center;background:radial-gradient(ellipse,#bb722d38,transparent 70%)}
+.kit-art img{width:100%;border-radius:4%;filter:drop-shadow(0 12px 18px #0006)}
+@media(min-width:840px){.intro{grid-template-columns: .95fr 1.16fr;column-gap:3%}}
+@media(max-width:839px){.kit-art{grid-row:auto;grid-column:auto;max-width:520px}}
+html:has(#gift[open]){overflow:hidden}
+#gift{background:radial-gradient(ellipse at 50% 48%,#392113 0%,#20130d 46%,#120d0c 90%);padding:clamp(22px,4vw,32px) clamp(15px,5vw,32px) 22px;border:1px solid #ac7b48;width:min(94vw,486px);border-radius:24px;overscroll-behavior:contain}
+#gift::backdrop{background:#070405ce;backdrop-filter:blur(6px)}
+#gift .close{z-index:2;right:10px;top:10px;background:#ffffff09;width:36px;height:36px}
+.gift-tag{display:inline-block;font-size:.72rem;letter-spacing:.04em;font-weight:800;background:#f6ce89;color:#371e0d;padding:5px 14px;border-radius:50px}
+#gift h2[tabindex]{outline:none}#gift h2{margin:16px 0 12px;font:900 clamp(1.32rem,6vw,1.95rem)/1.06 system-ui;letter-spacing:-.045em;text-transform:uppercase}
+#gift-title em{display:block;color:#ffcc7c}
+#gift p{color:#e5d9cb;font-size:clamp(.85rem,3.4vw,.98rem);max-width:355px;margin:auto}
+.gift-open{color:#ffda94;background:none;border:none;width:100%;padding:0 0 6px;font-size:.79rem;font-weight:850;letter-spacing:.045em;text-transform:uppercase}
+.gift-stage{display:grid;place-items:center;position:relative;isolation:isolate;height:clamp(165px,31svh,248px);font-size:clamp(12px,min(4vw,2.1svh),17px)}
+.rays{position:absolute;inset:0;background:repeating-conic-gradient(#ffb54039 0 6deg,transparent 8deg 15deg);mask-image:radial-gradient(closest-side,#000,transparent);z-index:-1}
+.gift-stage b{position:absolute;color:#ffe6b0;text-shadow:0 0 12px #fbaf41;font-size:1.3em;animation:twinkle 1.3s alternate infinite}
+.gift-stage b:nth-of-type(1){left:13%;top:24%}
+.gift-stage b:nth-of-type(2){right:14%;top:34%;animation-delay:-1s}
+.gift-stage b:nth-of-type(3){left:22%;bottom:21%;animation-delay:-.6s}
+.gift-stage b:nth-of-type(4){right:20%;bottom:14%}
+.parcel{display:block;position:relative;width:8.25em;height:6.2em;margin-top:2.9em;border-radius:.6em;background:radial-gradient(#fffff533 9%,transparent 15%) 0 0/.65em .65em,linear-gradient(110deg,#fbbf61,#da752c 48%,#af4a12);box-shadow:inset 0 -6px 13px #7030009e,0 14px 18px #1105009c,0 0 48px #ffae394f}
+.lid{position:absolute;inset:-.9em -.58em auto;height:1.85em;box-shadow:0 5px 7px #7a330e98,inset 0 3px 6px #ffdf92;border-radius:.5em;background:linear-gradient(#ffb345,#ce5813);z-index:1;transition:transform .34s,opacity .35s}
+.parcel:after,.lid:after,.lid i{content:'';position:absolute;inset:0 40%;background:linear-gradient(90deg,#af5507,#ffe98c 28%,#fff4c4 55%,#d7820d 100%);box-shadow:0 0 5px #6e340d88}
+.lid i{top:-1em;height:1.15em;border-radius:40%}
+.lid:before,.parcel:before{content:'';position:absolute;width:3.45em;height:1.6em;border-radius:60% 80% 15% 75%;background:linear-gradient(165deg,#fffbe0,#ffdc64 44%,#b35703 60%,#ffc744);transform:rotate(25deg);bottom:115%;right:49%}
+.parcel:before{bottom:119%;right:auto;left:49%;transform:scaleX(-1) rotate(25deg)}
+.gift-dots{display:flex;gap:7px;justify-content:center;margin:0 0 10px}
+.gift-dots i{border-radius:100%;width:10px;height:10px;background:#674933}
+.gift-dots i.lit{background:#ffda85;box-shadow:0 0 10px #ffbd66}
+.opened .lid{transform:translateY(-3em) rotate(-20deg);opacity:0}
+.opened .parcel{box-shadow:0 -40px 80px #ffd765}
+.gift-result{animation:reveal .35s ease-out}
+#gift .gift-result img{height:clamp(78px,23svh,185px);max-height:none;margin:14px auto}
+.gift-price{display:flex;justify-content:center;align-items:baseline;gap:10px;margin:8px auto 12px}
+.gift-price s{color:#d0b99f}.gift-price strong{font-size:clamp(2rem,8vw,2.65rem);letter-spacing:-.05em;color:#ffcf7d}
+#gift .micro{font-size:.71rem;margin-top:12px}
+#gift .cta{font-size:clamp(.75rem,3.25vw,.92rem);padding:12px 6px}
+@keyframes reveal{from{opacity:0;transform:translateY(12px)}}
+@keyframes twinkle{to{opacity:.4;transform:scale(.6)}}
+@media(prefers-reduced-motion:reduce){#gift *{animation:none;transition:none}}

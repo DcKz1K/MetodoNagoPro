@@ -37,7 +37,6 @@ async function fingerprint(url){
   paths.set(url,dest);
 }
 for(const m of markup.matchAll(/<img [^>]*?src="(\/images\/[\w.-]+)"/g)) await fingerprint(m[1]);
-for(const file of ['renda480','economia480','economia900','lateral540']) await fingerprint('/images/np-'+file+'.webp');
 markup=markup.replace(/\/images\/[\w.-]+/g,url=>paths.get(url)||url);
 const preload='';
 html=html.replace(/<link [^>]*rel="preload"[^>]*as="image"[^>]*>/g,'')
@@ -98,8 +97,6 @@ function section(key){
 const heroOriginal=section('intro wrap');
 const next=section('UMA NOVA HABILIDADE');
 const ecoHero=heroOriginal.replace('Aprenda a trançar e <em>atenda em casa</em>','Faça suas tranças e <em>economize no salão</em>')
-.replace('Trancista fazendo uma nagô em casa','Mulher admirando suas tranças no espelho')
-.replaceAll(paths.get('/images/np-renda480.webp'),paths.get('/images/np-economia480.webp')).replaceAll(paths.get('/images/np-renda900.webp'),paths.get('/images/np-economia900.webp')).replaceAll(paths.get('/images/np-coracao540.webp'),paths.get('/images/np-lateral540.webp')).replace('Detalhe de uma nagô coração','Detalhe de uma nagô lateral')
 .replace('Comece pela divisão das mechas, pratique o acabamento e monte seu catálogo com','Aprenda a dividir as mechas e trançar o próprio cabelo. Escolha seu próximo penteado entre')
 .replace('QUERO APRENDER A TRANÇAR','QUERO FAZER MINHAS TRANÇAS');
 const costs=`<section class="section wrap costs">

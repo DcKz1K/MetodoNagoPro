@@ -11,7 +11,7 @@ export const offer = {
   enableUpgrade: true,
   // false = não há promoção com prazo. Para ativar, informe data ISO real com fuso.
   promotionEndsAt: '',
-  heroImage: '/images/nago-pro-hero.webp',
+  heroImage: '/images/kit-premium-600.webp',
   // Imagens fotorealistas geradas por IA; substitua por fotos e prévias reais quando disponíveis.
   illustrativeAssets: true,
   testimonials: [], // [{image:'/public/images/depoimento.webp', alt:'Depoimento autorizado'}]
