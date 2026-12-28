@@ -195,3 +195,5 @@ html:has(#gift[open]){overflow:hidden}
 }
 .ledger:focus-within input{scroll-margin-block:90px}
 main:has(.ledger:focus-within) .dock{display:none}
+
+.intro h1{text-wrap:balance}.action .estimate{display:block;width:fit-content;margin:13px auto 0;font-size:.87rem;color:var(--gold);border-bottom:1px solid #876339;padding:4px 0}.estimate:hover{color:white}

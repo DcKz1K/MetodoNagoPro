@@ -59,11 +59,11 @@ document.querySelector('#app').innerHTML=`
 </nav>
 <section class="intro wrap">
  <div class="pitch"><span class="eyebrow">MÉTODO NAGÔ PRO &nbsp; · &nbsp; CURSO ONLINE</span>
- <h1>Aprenda tranças nagô e faça <em>renda extra em casa</em></h1></div>
+ <h1>Quanto dá pra faturar com tranças <em>em um só sábado?</em></h1></div>
 <div class="kit-art"><img src="/images/kit-premium-1200.webp" srcset="/images/kit-premium-600.webp 600w, /images/kit-premium-1200.webp 1200w" sizes="(max-width:839px) min(94vw,520px), min(54vw,565px)" width="1200" height="800" alt="Método Nagô Pro Premium com videoaulas, apostilas, mais de 50 modelos, guia de materiais, divisão e preparação, catálogo de inspirações, calculadora de preços e certificado" fetchpriority="high"></div>
- <div class="action"><p>Comece do zero, pratique com <strong>mais de 50 modelos</strong> e aprenda a cobrar pelo seu trabalho sem precisar abrir um salão.</p>
+ <div class="action"><p>Aprenda tranças nagô do zero, pratique com <strong>mais de 50 modelos</strong> e descubra quanto cobrar para atender em casa.</p>
  ${btn('QUERO APRENDER A TRANÇAR')}
- <p class="micro">A partir de <b>${money(o.basic)}</b> &nbsp; · &nbsp; 7 dias de garantia <span id="countdown"></span></p></div>
+ <p class="micro">A partir de <b>${money(o.basic)}</b> &nbsp; · &nbsp; 7 dias de garantia <span id="countdown"></span></p><a class="estimate" href="#simular">Simular um sábado com 2 clientes ↓</a></div>
 </section>
 </div>
 <div class="valuebar"><div class="wrap"><span>Pagamento único</span><span>Acesso vitalício</span><span>Estude pelo celular</span></div></div>
@@ -75,7 +75,7 @@ document.querySelector('#app').innerHTML=`
 <section class="shade section" id="simular">
  <div class="wrap simulator">
   <div><span class="eyebrow">SIMULADOR DE ATENDIMENTOS</span>
-   <h2>Quanto rende um sábado <em>fazendo tranças?</em></h2>
+   <h2>Monte sua agenda e <em>veja quanto sobra</em></h2>
    <p>Monte uma agenda de exemplo. Ajuste os preços e o número de clientes para ver quanto sobra depois dos custos que você informar.</p>
    <p>A calculadora do Premium também ajuda a definir o preço de cada penteado com base no tempo de trabalho e na margem desejada.</p>
   </div>
