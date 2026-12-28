@@ -43,5 +43,22 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/economia",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/economia/index.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/renda",
+      "destination": "/",
+      "permanent": false
+    }
   ]
 }

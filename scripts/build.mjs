@@ -1,6 +1,6 @@
 import {readFile,writeFile,mkdir,cp,rm,unlink} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {offer} from '../src/config.js';
+
 
 const read = name=>readFile(name,'utf8');
 const hash = bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -36,6 +36,7 @@ async function fingerprint(url){
   await writeFile('dist'+dest,data);
   paths.set(url,dest);
 }
+for(const url of ['/images/kit-premium-600.webp','/images/biblioteca.webp'])await fingerprint(url);
 for(const m of markup.matchAll(/<img [^>]*?src="(\/images\/[\w.-]+)"/g)) await fingerprint(m[1]);
 markup=markup.replace(/\/images\/[\w.-]+/g,url=>paths.get(url)||url);
 const preload='';
@@ -43,100 +44,11 @@ html=html.replace(/<link [^>]*rel="preload"[^>]*as="image"[^>]*>/g,'')
  .replace(/<link [^>]*href="\/src\/style.css"[^>]*>/,()=>preload+
  '<link rel="modulepreload" href="/src/main.js"><link rel="modulepreload" href="/src/config.js"><link rel="modulepreload" href="/src/tracking.js"><style>'+css+'</style>')
  .replace('<div id="app"></div>',()=>'<div id="app">'+markup+'</div>');
-// Só movimentar carrosséis visíveis. Pausar durante interação ou em abas ocultas.
-function setupCarousel(car){
-  const copy=car.querySelector('.copy-track'),track=car.querySelector('.track');
-  if(!copy||!track||!('IntersectionObserver' in window))return;
-  const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  let visible=false,hover=false,focused=false,touch=false,until=0,last=0,frame=0,limit=0,residue=0;
-  const measure=()=>{limit=copy.getBoundingClientRect().left-track.getBoundingClientRect().left};
-  function step(t){
-    if(last && t>until && limit>0){
-      residue+=Math.min(80,t-last)*0.035;
-      const dx=Math.floor(residue);
-      if(dx){residue-=dx;car.scrollLeft=(car.scrollLeft+dx)%limit}
-    }
-    last=t;frame=requestAnimationFrame(step);
-  }
-  function sync(){
-    cancelAnimationFrame(frame);last=0;
-    if(visible&&!motion.matches&&!document.hidden&&!hover&&!focused&&!touch)frame=requestAnimationFrame(step);
-  }
-  new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)measure();sync()}).observe(car);
-  if('ResizeObserver' in window)new ResizeObserver(measure).observe(track);
-  else window.addEventListener('resize',measure);
-  document.addEventListener('visibilitychange',sync);
-  motion.addEventListener?.('change',sync);
-  car.addEventListener('mouseenter',()=>{hover=true;sync()});
-  car.addEventListener('mouseleave',()=>{hover=false;sync()});
-  car.addEventListener('focusin',()=>{focused=true;sync()});
-  car.addEventListener('focusout',()=>{focused=false;sync()});
-  car.addEventListener('touchstart',()=>{touch=true;sync()},{passive:true});
-  const resume=()=>{touch=false;until=performance.now()+2500;sync()};
-  for(const event of ['touchend','touchcancel'])car.addEventListener(event,resume,{passive:true});
-  car.addEventListener('wheel',()=>{until=performance.now()+2500},{passive:true});
-}
-let runtime=source.slice(end).replace(/track\('InitiateCheckout',\{[^;]*?\}\);/g,'');
-runtime=runtime.replace(/^for\(const car of document\.querySelectorAll\('\[data-carousel\]'\)\).*$/m,
-  ()=>setupCarousel.toString()+"\ndocument.querySelectorAll('[data-carousel]').forEach(setupCarousel);");
+const runtime=source.slice(end);
 const helpers=source.slice(source.indexOf('const money='),source.indexOf('const img='));
 await writeFile('dist/src/main.js',imports+'\n'+helpers+runtime);
 await writeFile('dist/index.html',html);
 console.log('Página principal pronta');
 
 
-
-// Página adicional para os anúncios de economia. Mantém a raiz e os checkouts originais.
-const brl = n => n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const sections = html.match(/<section\b[^>]*>[\s\S]*?<\/section>/g);
-function section(key){
-  const found=sections.find(s=>s.includes(key));
-  if(!found)throw Error('Revise a versão economia. Seção ausente: '+key);
-  return found;
-}
-const heroOriginal=section('intro wrap');
-const next=section('UMA NOVA HABILIDADE');
-const ecoHero=heroOriginal.replace('Aprenda a trançar e <em>atenda em casa</em>','Faça suas tranças e <em>economize no salão</em>')
-.replace('Comece pela divisão das mechas, pratique o acabamento e monte seu catálogo com','Aprenda a dividir as mechas e trançar o próprio cabelo. Escolha seu próximo penteado entre')
-.replace('QUERO APRENDER A TRANÇAR','QUERO FAZER MINHAS TRANÇAS');
-const costs=`<section class="section wrap costs">
-<div><span class="eyebrow">NATAL · ANO NOVO · CARNAVAL</span>
-<h2>Quanto custam <em>três penteados</em> no salão?</h2>
-<p>Imagine escolher um visual diferente para cada festa. Ao aprender a trançar em casa, você pode poupar parte do que gastaria com a mão de obra.</p></div>
-<div class="receipt">
-<div><span><small>Natal</small>Nagô simples</span><b>R$ 60</b></div>
-<div><span><small>Ano Novo</small>Fulani</span><b>R$ 130</b></div>
-<div><span><small>Carnaval</small>Box braids</span><b>R$ 210</b></div>
-<div><strong>Total no salão</strong><b>R$ 400</b></div>
-<p>Exemplo ilustrativo. Os preços variam por região e profissional. Em casa, considere o custo dos materiais e o tempo de prática.</p>
-</div></section>`;
-const personal=`<section class="section wrap split"><div>
-<span class="eyebrow">NA FRENTE DO ESPELHO</span>
-<h2>Comece com <em>uma trança de cada vez</em></h2>
-<ul class="benefits"><li>✓ Escolha uma nagô reta e treine a divisão das mechas.</li>
-<li>✓ Consulte a apostila pelo celular enquanto pratica.</li>
-<li>✓ Quando ganhar confiança, experimente novos desenhos em você, na sua filha ou nas amigas.</li></ul>
-<p class="muted">Se quiser atender outras pessoas, a calculadora de preços do Premium ajuda a calcular quanto cobrar.</p>
-</div>${next.slice(next.indexOf('<div class="feature-art">'))}`;
-const ecoCSS=`
-.costs{display:grid;align-items:center;gap:26px}
-.costs h2{margin:12px 0 18px;text-wrap:balance}
-.receipt{background:linear-gradient(135deg,#2c2016,#19130f);border:1px solid #654626;border-radius:20px;padding:6px clamp(16px,4vw,34px) 20px}
-.receipt div{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #ffffff17;font-weight:600}
-.receipt small{display:block;color:var(--muted);font-weight:400}
-.receipt b{color:var(--gold);font-variant-numeric:tabular-nums}
-.receipt div:last-of-type{font-size:1.3rem;border:0}
-.receipt p{font-size:.8rem}
-@media(min-width:850px){
-.costs{grid-template-columns:1fr 1fr;text-align:left;column-gap:4%}}
-`;
-const variant=html.replace(heroOriginal,ecoHero)
-.replace(next,()=>costs+personal)
-.replace('Aprenda no seu ritmo e desenvolva uma nova habilidade.','Escolha seu primeiro modelo e pratique em casa.')
-.replace('<b>ACADEMY</b>','<b>PRO</b>')
-.replace(/<title>.*?<\/title>/,'<title>Faça suas próprias tranças | Método Nagô Pro</title>')
-.replace(/<meta name="description"[^>]+>/,'<meta name="description" content="Aprenda tranças nagô em casa com apostilas e mais de 50 modelos. Planos a partir de '+brl(offer.basic)+'. Videoaulas no Premium.">')
-.replace('</style>',ecoCSS+'</style>');
-await mkdir('dist/economia',{recursive:true});
-await writeFile('dist/economia/index.html',variant);
 
