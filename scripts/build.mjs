@@ -36,7 +36,7 @@ async function fingerprint(url){
   await writeFile('dist'+dest,data);
   paths.set(url,dest);
 }
-for(const url of ['/images/kit-premium-600.webp','/images/biblioteca.webp'])await fingerprint(url);
+for(const url of ['/images/kit-premium-600.webp','/images/biblioteca.webp','/images/carnaval-540.webp'])await fingerprint(url);
 for(const m of markup.matchAll(/<img [^>]*?src="(\/images\/[\w.-]+)"/g)) await fingerprint(m[1]);
 markup=markup.replace(/\/images\/[\w.-]+/g,url=>paths.get(url)||url);
 const preload='';

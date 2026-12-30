@@ -8,27 +8,24 @@ const btn=(s='QUERO APRENDER TRANÇAS NAGÔ')=>`<a class="cta" href="#comprar">$
 
 const base=['Apostilas digitais ilustradas','Mais de 50 modelos de tranças nagô','Guia de materiais básicos','Acesso vitalício','7 dias de garantia'];
 
-const faq=[['Preciso saber fazer tranças?','Não. A proposta do treinamento é começar pelos fundamentos e avançar no seu ritmo.'],['O curso é totalmente online?','Sim. Você pode estudar pelo celular, tablet ou computador.'],['Como recebo meu acesso?','Após a confirmação do pagamento, siga as instruções de acesso enviadas pela plataforma de venda.'],['O acesso é vitalício?','Sim, sem mensalidades, conforme as condições da oferta.'],['Qual é a diferença entre os planos?','O Básico inclui apostilas, modelos e guia de materiais. O Premium inclui também videoaulas, os quatro bônus e certificado.'],['Vou receber certificado?','Sim, no plano Premium, após a conclusão do treinamento. É um certificado de curso livre.'],['Posso rever as aulas?','Sim, no plano Premium, você pode rever as aulas no seu ritmo.'],['Como funciona a garantia?','Você pode solicitar reembolso em até 7 dias, conforme as condições da compra.'],['Existe mensalidade?','Não. Os dois planos têm pagamento único.']];
+const faq=[['Posso continuar estudando depois do Carnaval?','Sim. Os dois planos têm acesso vitalício. Você pode seguir praticando e adaptar as tranças para outras ocasiões.'],['O curso garante que vou conseguir clientes?','Não. O método ensina as técnicas. Os resultados dependem da prática, da divulgação, dos custos e da procura na sua região.'],['Preciso saber fazer tranças?','Não. A proposta do treinamento é começar pelos fundamentos e avançar no seu ritmo.'],['O curso é totalmente online?','Sim. Você pode estudar pelo celular, tablet ou computador.'],['Como recebo meu acesso?','Após a confirmação do pagamento, siga as instruções de acesso enviadas pela plataforma de venda.'],['O acesso é vitalício?','Sim, sem mensalidades, conforme as condições da oferta.'],['Qual é a diferença entre os planos?','O Básico inclui apostilas, modelos e guia de materiais. O Premium inclui também videoaulas, os quatro bônus e certificado.'],['Vou receber certificado?','Sim, no plano Premium, após a conclusão do treinamento. É um certificado de curso livre.'],['Posso rever as aulas?','Sim, no plano Premium, você pode rever as aulas no seu ritmo.'],['Como funciona a garantia?','Você pode solicitar reembolso em até 7 dias, conforme as condições da compra.'],['Existe mensalidade?','Não. Os dois planos têm pagamento único.']];
 const sectionHead=(tag,title,sub='')=>`<header class="section-head"><span class="eyebrow">${tag}</span><h2>${title}</h2>${sub?`<p>${sub}</p>`:''}</header>`;
-const rows=[
-  [o.models[0],['Nagô reta','nago-foto-classica.webp'],o.models[2],['Coque trançado','nago-foto-coque.webp'],o.models[1]],
-  [['Linhas curvas','nago-foto-curvas.webp'],o.models[3],['Nagô infantil','nago-foto-infantil.webp'],o.models[4],['Desenho geométrico','nago-foto-geometrica.webp']],
-  [['Nagô masculina','nago-foto-masculina.webp'],['Tranças com contas','nago-foto-acessorios.webp'],o.models[5],['Nagô coração','nago-foto-coracao.webp'],['Tranças duplas','nago-foto-dupla.webp']]
+const looks=[
+ ['Nagô coração','np-coracao540.webp','Desenho na lateral'],
+ ['Nagô lateral','np-lateral540.webp','Cachos soltos'],
+ ['Fulani com cachos','np-fulani540.webp','Tranças com acessórios'],
+ ['Rabo de cavalo','np-rabo540.webp','Preso no alto']
 ];
-function strip(row){
-  const items=row.map(([style,file])=>`<figure>${img(file,style,'width="360" height="360"')}<figcaption>${esc(style)}</figcaption></figure>`).join('');
-  return `<div class="lane" tabindex="0" role="group" aria-label="Exemplos de penteados"><div class="belt"><div>${items}</div><div aria-hidden="true">${items}</div></div></div>`;
-}
 const services=[
   ['Nagô simples','nago-foto-classica.webp',60],
   ['Nagô masculina','np-masculina540.webp',65],
   ['Fulani com cachos','np-fulani540.webp',130]
 ];
 const steps=[
- ['Separe os materiais','Confira o guia e organize o que você vai usar antes de começar.'],
- ['Treine uma nagô reta','Pratique a divisão das mechas, o movimento das mãos e o acabamento.'],
- ['Monte seu catálogo','Escolha os estilos que já domina e fotografe seus próprios trabalhos.'],
- ['Calcule o preço','Some os custos e o valor do seu tempo antes de combinar o atendimento.']
+ ['Pratique um modelo','Comece pela divisão das mechas e treine uma nagô simples até conseguir repetir o acabamento.'],
+ ['Monte uma vitrine','Fotografe o que você já sabe fazer e escolha os estilos que quer oferecer para os blocos.'],
+ ['Defina o preço','Anote quanto tempo levou, some os materiais e inclua os acessórios no orçamento.'],
+ ['Abra a agenda','Divulgue os horários no WhatsApp. Combine com cada cliente o modelo, o valor e a hora de terminar.']
 ];
 const plans=`<div class="plan-grid">
  <article class="plan premium">
@@ -58,25 +55,29 @@ document.querySelector('#app').innerHTML=`
  <div><a href="#modelos">Modelos</a><a href="#simular">Simulador</a><a href="#biblioteca">Ver por dentro</a><a href="#comprar">Ver planos ↗</a></div>
 </nav>
 <section class="intro wrap">
- <div class="pitch"><span class="eyebrow">MÉTODO NAGÔ PRO &nbsp; · &nbsp; CURSO ONLINE</span>
- <h1>Quanto dá pra faturar com tranças <em>em um só sábado?</em></h1></div>
-<div class="kit-art"><img src="/images/kit-premium-1200.webp" srcset="/images/kit-premium-600.webp 600w, /images/kit-premium-1200.webp 1200w" sizes="(max-width:839px) min(94vw,520px), min(54vw,565px)" width="1200" height="800" alt="Método Nagô Pro Premium com videoaulas, apostilas, mais de 50 modelos, guia de materiais, divisão e preparação, catálogo de inspirações, calculadora de preços e certificado" fetchpriority="high"></div>
- <div class="action"><p>Aprenda tranças nagô do zero, pratique com <strong>mais de 50 modelos</strong> e descubra quanto cobrar para atender em casa.</p>
- ${btn('QUERO APRENDER A TRANÇAR')}
- <p class="micro">A partir de <b>${money(o.basic)}</b> &nbsp; · &nbsp; 7 dias de garantia <span id="countdown"></span></p><a class="estimate" href="#simular">Simular um sábado com 2 clientes ↓</a></div>
+ <div class="pitch"><span class="eyebrow">ESPECIAL CARNAVAL 2027</span>
+ <h1>Enquanto umas gastam no Carnaval, outras <em>ganham com tranças.</em></h1></div>
+ <div class="fest-photo"><img src="/images/carnaval-1000.webp" srcset="/images/carnaval-540.webp 540w, /images/carnaval-1000.webp 1000w" sizes="(max-width: 839px) min(100vw, 540px), min(52vw, 600px)" width="1000" height="1000" fetchpriority="high" alt="Tranças nagô em forma de coração com fios rosa e laranja, argolas douradas e glitter"></div>
+ <div class="action"><p>Aprenda tranças nagô do zero e prepare-se para atender em casa antes dos bloquinhos. São <strong>mais de 50 modelos</strong> para praticar no seu ritmo.</p>
+ ${btn('QUERO APRENDER PARA O CARNAVAL')}
+ <p class="micro">Planos a partir de <b>${money(o.basic)}</b> &nbsp; · &nbsp; 7 dias de garantia <span id="countdown"></span></p>
+ <a class="estimate" href="#simular">Simular um dia com 2 clientes ↓</a></div>
 </section>
 </div>
 <div class="valuebar"><div class="wrap"><span>Pagamento único</span><span>Acesso vitalício</span><span>Estude pelo celular</span></div></div>
-<section class="section" id="modelos">
- <div class="wrap">${sectionHead('VITRINE DE PENTEADOS','O que você pode <em>oferecer às clientes</em>','Da nagô reta aos desenhos de coração, escolha um estilo para começar a praticar.')}</div>
- <div class="wall">${rows.map(strip).join('')}</div>
- <div class="tools wrap"><small>Referências ilustrativas geradas por IA.</small><button id="pause" aria-pressed="false">Pausar vitrine</button></div>
+<section class="section wrap looks" id="modelos" aria-label="Inspirações de Carnaval">
+ <div class="look-top"><div><span class="eyebrow">INSPIRAÇÕES DE CARNAVAL</span>
+ <h2>Do primeiro bloco <em>à última festa</em></h2></div>
+ <div class="arrows"><button type="button" aria-label="Modelos anteriores" aria-controls="galeria" disabled>←</button><button type="button" aria-label="Próximos modelos" aria-controls="galeria">→</button></div></div>
+ <div id="galeria" tabindex="0" aria-label="Quatro opções de penteados" role="group">
+ ${looks.map(([title,file,detail])=>`<figure>${img(file,title,'width="540" height="675"')}<figcaption><strong>${title}</strong><span>${detail}</span></figcaption></figure>`).join('')}
+ </div><p class="caption">Imagens ilustrativas geradas por IA.</p>
 </section>
 <section class="shade section" id="simular">
  <div class="wrap simulator">
   <div><span class="eyebrow">SIMULADOR DE ATENDIMENTOS</span>
-   <h2>Monte sua agenda e <em>veja quanto sobra</em></h2>
-   <p>Monte uma agenda de exemplo. Ajuste os preços e o número de clientes para ver quanto sobra depois dos custos que você informar.</p>
+   <h2>Quanto pode render <em>um dia de folia?</em></h2>
+   <p>Imagine uma nagô simples de manhã e uma fulani antes do bloco. Ajuste os valores e inclua nos custos os fios, as fitas e os acessórios.</p>
    <p>A calculadora do Premium também ajuda a definir o preço de cada penteado com base no tempo de trabalho e na margem desejada.</p>
   </div>
   <div class="ledger">
@@ -103,13 +104,44 @@ document.querySelector('#app').innerHTML=`
 <a href="#comprar">Comparar os planos →</a></div>
 </div></section>
 <section class="section wrap approach">
- <div><span class="eyebrow">DO TREINO AO ATENDIMENTO</span>
- <h2>Como começar <em>sem ter um salão</em></h2>
- <ol>${steps.map(([title,body],i)=>`<li><span>0${i+1}</span><div><h3>${title}</h3><p>${body}</p></div></li>`).join('')}</ol></div>
+ <div><span class="eyebrow">PLANO DE CARNAVAL</span>
+ <h2>Do primeiro treino <em>à agenda aberta</em></h2>
+ <ol>${steps.map(([title,body],i)=>`<li><span>0${i+1}</span><div><h3>${title}</h3><p>${body}</p></div></li>`).join('')}</ol><details class="kit-free">
+<summary>Kit grátis de Carnaval <span>+</span></summary>
+<p>Planeje o atendimento e baixe uma arte para divulgar seus horários.</p>
+<details name="extras"><summary>30 ideias de penteados <span>+</span></summary>
+<p>Escolha uma das cinco bases. Cada uma tem seis sugestões de acabamento para mostrar à cliente.</p>
+<label>Modelo <select id="base-style"><option>Nagô coração</option><option>Nagô lateral</option><option>Fulani com cachos</option><option>Rabo de cavalo</option><option>Nagô reta</option></select></label>
+<ul id="ideas" aria-live="polite"></ul>
+</details>
+<details name="extras"><summary>Fitas, argolas e glitter <span>+</span></summary>
+<p><b>Fitas.</b> Escolha uma fita estreita da cor do abadá. Dobre ao meio, acompanhe duas mechas durante a trança e arremate junto ao elástico, sem apertar a raiz.</p>
+<p><b>Argolas.</b> Distribua os enfeites pelo comprimento da trança pronta. Feche cada peça sem prender fios soltos e confira se as pontas ficaram alinhadas.</p>
+<p><b>Glitter.</b> Para um efeito pontual, escolha gel com brilho indicado para cabelo. Siga o rótulo e aplique com pincel fino sobre uma trança já pronta.</p>
+</details>
+<details name="extras"><summary>Agenda de atendimentos <span>+</span></summary>
+<label>Dia <input id="day" type="date" value="2027-02-06"></label>
+${['09:00','13:00','16:00'].map((time,i)=>`<div class="slot"><input type="time" aria-label="Hora do atendimento ${i+1}" value="${time}"><input maxlength="65" aria-label="Dados do atendimento ${i+1}" placeholder="Nome e penteado"></div>`).join('')}
+<button type="button" id="export-day">Baixar agenda do dia ↓</button><p>Preencha e baixe antes de sair. Os dados ficam só nesta tela.</p>
+</details>
+<details name="extras"><summary>Artes para o WhatsApp <span>+</span></summary>
+<label>Chamada <select id="art-text"><option>Agenda aberta</option><option>Tranças para o bloco</option><option>Escolha sua nagô</option></select></label>
+<label>Seu nome ou perfil <input id="art-name" placeholder="@seuperfil" maxlength="30"></label>
+<button id="export-art" type="button">Baixar arte para o status ↓</button>
+<p id="art-feedback" role="status">Imagem vertical com a modelo ilustrativa da capa.</p>
+</details>
+<details name="extras"><summary>Como divulgar os horários <span>+</span></summary>
+<p>Escolha dois penteados que já domina. Publique uma foto do seu trabalho com autorização e informe bairro, horários livres e o que está incluído no preço.</p>
+<p>Experimente esta mensagem no status do WhatsApp</p>
+<blockquote>Vai pro bloco? Abri horários para tranças em [bairro] no dia [data]. Tenho [horários] livres. Me chama com a foto do penteado que você quer e o horário em que precisa estar pronta!</blockquote>
+<p>Antes de confirmar, combine o preço total, a duração e quem leva os acessórios. Reserve um intervalo entre clientes.</p>
+</details>
+</details>
+</div>
  ${img('np-renda900.webp','Ilustração de uma trancista atendendo em casa','width="900" height="1125"')}
 </section>
 <section class="section shade"><div class="wrap">
-${sectionHead('INCLUÍDOS NO PREMIUM','4 bônus para <em>organizar seus atendimentos</em>')}
+${sectionHead('INCLUÍDOS NO PREMIUM','4 bônus para <em>preparar seus atendimentos</em>')}
 <div class="bonus-grid">${o.bonuses.map(([title,desc],i)=>`<article class="bonus"><div class="bonus-art">${img(i<3?'nago-capa-bonus'+(i+1)+'.webp':'bonus4.svg','','width="360" height="300"')}</div><div><span class="tiny">BÔNUS 0${i+1}</span><h3>${esc(title)}</h3><p>${esc(desc)}</p></div></article>`).join('')}</div>
 <p class="micro">Capas e imagens ilustrativas. O certificado do Premium é de curso livre.</p></div></section>
 <section class="section offers" id="comprar"><div id="planos" class="wrap">${sectionHead('PAGAMENTO ÚNICO','Escolha <em>seu acesso</em>','Estude no seu ritmo, com acesso vitalício e 7 dias de garantia.')}${plans}</div></section>
@@ -117,7 +149,7 @@ ${sectionHead('INCLUÍDOS NO PREMIUM','4 bônus para <em>organizar seus atendime
 
 <section class="section wrap guarantee"><div class="seal"><span>GARANTIA</span><strong>7</strong><span>DIAS</span></div><div>${sectionHead('COMPRE COM TRANQUILIDADE','Você tem <em>7 dias de garantia</em>','Conheça o conteúdo. Se não for para você, solicite o reembolso dentro do prazo de 7 dias, conforme as condições da compra.')}${btn('QUERO COMEÇAR AGORA')}</div></section>
 <section class="section shade"><div class="wrap faq">${sectionHead('TIRE SUAS DÚVIDAS','Perguntas <em>frequentes</em>')}${faq.map(([q,a])=>`<details><summary>${q}<span>+</span></summary><p>${a}</p></details>`).join('')}</div></section>
-<section class="section wrap final-cta">${sectionHead('SEU PRÓXIMO PASSO','Comece hoje a aprender <em>Tranças Nagô</em>','Pratique a primeira trança e monte seu catálogo para atender em casa.')}${btn('QUERO GARANTIR MEU ACESSO')}<p class="micro">Planos a partir de ${money(o.basic)} · 7 dias de garantia</p></section></main>
+<section class="section wrap final-cta">${sectionHead('SEU PRÓXIMO PASSO','O Carnaval passa. <em>A técnica fica.</em>','Comece com um penteado para o bloco e continue atendendo em casa o ano inteiro.')}${btn('QUERO GARANTIR MEU ACESSO')}<p class="micro">Planos a partir de ${money(o.basic)} · 7 dias de garantia</p></section></main>
 <footer><div class="wrap"><div class="brand"><span class="brand-mark">✦</span> NAGÔ <b>PRO</b></div><p>© ${new Date().getFullYear()} ${esc(o.name)}. Todos os direitos reservados.</p>${o.seller?`<p>${esc(o.seller)}</p>`:''}<div class="footer-links"><button data-info="terms">Termos de uso</button><button data-info="privacy">Privacidade</button><button data-info="refund">Reembolso</button><button data-info="support">Suporte</button><button data-consent-settings>Cookies</button></div><p class="micro">Este site não é afiliado à Meta, Facebook ou Instagram. Resultados individuais variam de acordo com estudo e prática.</p></div></footer>
 <dialog id="upgrade" aria-labelledby="upgrade-title"><button class="close" data-close aria-label="Fechar">×</button><span class="eyebrow">OFERTA DE UPGRADE</span><h2 id="upgrade-title">Por apenas <em>${money(o.upgrade-o.basic)} a mais</em>, leve o curso completo!</h2><img src="${esc(o.heroImage)}" alt="Mockup conceitual do curso" width="600" height="400"><ul>${['Videoaulas práticas','4 bônus exclusivos','Certificado de conclusão','Tudo do plano básico'].map(check).join('')}</ul><div class="price">${money(o.upgrade)}</div><button class="cta" data-checkout="upgrade">SIM, QUERO O ACESSO COMPLETO →</button><button class="decline" data-checkout="basic">Não, continuar com o básico por ${money(o.basic)}</button></dialog>
 <dialog id="gift" aria-labelledby="gift-title">
@@ -177,47 +209,79 @@ function calculate(){
 ledger.addEventListener('input',calculate);
 calculate();
 
-const wall=document.querySelector('.wall'),pause=document.querySelector('#pause');
-let stopped=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const lanes=[...wall.querySelectorAll('.lane')].map((el,i)=>{
-  let hold=false,until=0,span=0;
-  const measure=()=>{span=el.firstElementChild.firstElementChild.offsetWidth};
-  measure();
-  if(window.ResizeObserver)new ResizeObserver(measure).observe(el.firstElementChild);
-  else window.addEventListener('resize',measure);
-  const resume=()=>{hold=false;until=performance.now()+1800};
-  el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hold=true});
-  el.addEventListener('pointerdown',()=>{hold=true});
-  for(const ev of ['pointerleave','pointercancel','pointerup'])el.addEventListener(ev,resume);
-  el.addEventListener('touchmove',resume,{passive:true});
-  el.addEventListener('wheel',resume,{passive:true});
-  return (time,delta)=>{
-    if(!span||hold||time<until)return;
-    el.scrollLeft=(el.scrollLeft+(i===1?-delta:delta)+span)%span;
-  };
-});
-let onscreen=true,frame=0,previous=0,carry=0;
-function tick(t){
-  if(previous){
-    carry+=Math.min(70,t-previous)*0.046;
-    const pixels=Math.floor(carry);
-    if(pixels){for(const update of lanes)update(t,pixels);carry-=pixels}
-  }
-  previous=t;
-  frame=requestAnimationFrame(tick);
+const gallery=document.getElementById('galeria');
+const [prev,next]=document.querySelectorAll('.arrows button');
+function updateGallery(){
+  prev.disabled=gallery.scrollLeft<=2;
+  next.disabled=gallery.scrollLeft>=gallery.scrollWidth-gallery.clientWidth-2;
 }
-function moveGallery(){
-  cancelAnimationFrame(frame);
-  previous=0;
-  if(!stopped&&onscreen&&!document.hidden)frame=requestAnimationFrame(tick);
-  pause.textContent=stopped?'Mover vitrine':'Pausar vitrine';
-  pause.setAttribute('aria-pressed',String(stopped));
+function slide(direction){
+  const distance=gallery.children[1].offsetLeft-gallery.children[0].offsetLeft;
+  gallery.scrollBy({left:direction*distance,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 }
-pause.onclick=()=>{stopped=!stopped;moveGallery()};
-document.addEventListener('visibilitychange',moveGallery);
-moveGallery();
+prev.onclick=()=>slide(-1);
+next.onclick=()=>slide(1);
+gallery.addEventListener('scroll',updateGallery,{passive:true});
+window.addEventListener('resize',updateGallery);
+updateGallery();
+
+const variations=[
+ ['Contorno rosa com fio acetinado','Argola dourada na ponta do coração','Coração duplo com linha natural','Detalhes em lilás e prata','Coração de um lado e cachos soltos do outro','Contorno com gel capilar dourado'],
+ ['Três linhas com fio azul','Duas tranças finas e uma larga','Pontas com miçangas peroladas','Lateral em zigue-zague com prata','Fitas nas cores do bloco','Risca curva com argolas pequenas'],
+ ['Miçangas transparentes nas pontas','Franja de tranças com dourado','Cachos com fios de cobre','Trança central com pingente leve','Laterais em rosa e roxo','Pontas com contas de madeira'],
+ ['Rabo alto com laço de cetim','Rabo baixo com elásticos coloridos','Base enrolada com fio metalizado','Ponta dividida em duas tranças','Rabo alto com cachos nas pontas','Fita neon entrelaçada no comprimento'],
+ ['Quatro linhas com fios coloridos','Duas tranças centrais com fitas','Tranças finas com contas verdes','Linhas de larguras alternadas','Mecha frontal com gel capilar prateado','Dupla de linhas com pontas em degradê']
+];
+const choose=document.getElementById('base-style');
+choose.onchange=()=>document.getElementById('ideas').replaceChildren(...variations[choose.selectedIndex].map(t=>{
+  const li=document.createElement('li');li.textContent=t;return li;
+}));
+choose.onchange();
+function download(blob,name){
+  const a=document.createElement('a');
+  const url=URL.createObjectURL(blob);
+  a.download=name;a.href=url;
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+document.getElementById('export-day').onclick=()=>{
+  const day=document.getElementById('day');
+  if(!day.value){day.required=true;day.reportValidity();return}
+  const slots=[...document.querySelectorAll('.slot')].map(row=>{
+    const [time,notes]=row.querySelectorAll('input');
+    return (time.value||'A combinar')+'  •  '+(notes.value.trim()||'Livre');
+  }).sort();
+  download(new Blob(['\uFEFFAgenda de tranças  |  '+day.value.split('-').reverse().join('/')+'\r\n\r\n'+slots.join('\r\n')],{type:'text/plain;charset=utf-8'}),'Agenda-'+day.value+'.txt');
+};
+document.getElementById('export-art').onclick=async()=>{
+  const status=document.getElementById('art-feedback');
+  try{
+    const pic=document.querySelector('.fest-photo img');
+    await pic.decode();
+    const canvas=document.createElement('canvas');
+    canvas.width=1080;canvas.height=1920;
+    const ctx=canvas.getContext('2d');
+    ctx.fillStyle='#180d0a';ctx.fillRect(0,0,1080,1920);
+    ctx.drawImage(pic,0,0,1080,1080);
+    const shade=ctx.createLinearGradient(0,740,0,1080);
+    shade.addColorStop(0,'rgba(24,13,10,0)');shade.addColorStop(1,'#180d0a');
+    ctx.fillStyle=shade;ctx.fillRect(0,740,1080,340);
+    ctx.textAlign='center';
+    function line(text,y,font,color){ctx.font=font;ctx.fillStyle=color;ctx.fillText(text,540,y,960)}
+    line('C A R N A V A L   2 0 2 7',1040,'bold 38px Arial','#ffb14e');
+    line(document.getElementById('art-text').value,1210,'italic 128px Georgia','#ffe2ac');
+    line('Tranças nagô',1340,'bold 84px Arial','#fff8f0');
+    line('Me chame para combinar seu horário',1480,'48px Arial','#fff4eb');
+    line(document.getElementById('art-name').value.trim(),1610,'bold 58px Arial','#ff9caa');
+    line('Imagem ilustrativa gerada por IA',1740,'30px Arial','#cfbbae');
+    canvas.toBlob(blob=>{
+      if(blob){download(blob,'Trancas-Carnaval-2027.jpg');status.textContent='Arte pronta. Confira os downloads do navegador.'}
+      else status.textContent='Não foi possível salvar. Tente outro navegador.';
+    },'image/jpeg',.92);
+  }catch{status.textContent='Não foi possível carregar a imagem. Recarregue a página e tente de novo.'}
+};
+
 if('IntersectionObserver' in window){
-  new IntersectionObserver(([entry])=>{onscreen=entry.isIntersecting;moveGallery()}).observe(wall);
   const dock=document.querySelector('.dock'),intro=document.querySelector('.opening');
   const blocks=[...document.querySelectorAll('.offers,.simcta,.guarantee,.final-cta,footer')];
   function positionDock(){
