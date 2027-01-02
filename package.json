@@ -1,1 +1,1 @@
-{"name":"curso-trancas-nago","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"node scripts/dev.mjs","build":"node scripts/build.mjs","start":"node scripts/dev.mjs"},"engines":{"node":">=20"}}
+{"name":"curso-trancas-nago","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"node scripts/dev.mjs","build":"node scripts/build.mjs","start":"node scripts/dev.mjs"},"engines":{"node":">=20"},"dependencies":{"esbuild":"0.28.2"}}

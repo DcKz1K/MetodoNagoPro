@@ -85,7 +85,7 @@ html:has(#gift[open]){overflow:hidden}
 .opening{background:radial-gradient(ellipse at 79% 50%,#47271480,transparent 52%),linear-gradient(115deg,#110e0c,#19110c)}
 .mast strong,.mast div,.valuebar .wrap,.entry strong,.ledger label,.totals p,.dock{display:flex;align-items:center}
 .mast strong{gap:5px;font-weight:900;letter-spacing:.01em;font-size:23px}
-.mast svg{color:var(--gold);margin-right:4px}
+.mast strong svg{color:var(--gold);margin-right:4px}
 .mast i{font-size:27px}
 .mast div{gap:28px}.mast a{color:var(--cream);font-size:.86rem}
 .mast a:last-child{color:var(--gold);border:1px solid #85603c;padding:8px 17px;border-radius:28px;background:transparent}
@@ -136,7 +136,7 @@ html:has(#gift[open]){overflow:hidden}
 .dock,.dock[hidden]{display:none}
 @media(max-width:839px){
  .wrap{width:min(92%,580px)}
- .mast{padding:11px 0}.mast strong{font-size:18px}.mast i{font-size:23px}.mast svg{height:28px;width:19px}
+ .mast{padding:11px 0}.mast strong{font-size:18px}.mast i{font-size:23px}.mast strong svg{height:28px;width:19px}
  .mast div{gap:12px}.mast a{font-size:.77rem}.mast a:last-child{padding:6px 12px}
  .mast a:nth-child(-n+2){display:none}
  .intro{padding:24px 0;gap:14px}
